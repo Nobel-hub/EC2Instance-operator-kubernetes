@@ -1,0 +1,20 @@
+apiVersion: compute.cloud.com/v1
+kind: Ec2Instance
+metadata:
+  name: ec2instance-sample
+  namespace: ec2-operator
+spec:
+  instanceType: t3.micro
+  amiId: ami-08e6829e013be2292
+  region: us-east-1
+  availabilityZone: us-east-1f
+  keyPair: demo-nobel-keypair
+  securityGroups:
+    - sg-01cf7565ea980ac1e
+  subnet: subnet-06db90d65fd613e8b
+  associatePublicIP: true
+  storage:
+    rootVolume:
+      size: 8
+      type: gp2
+      deviceName: /dev/xvda
